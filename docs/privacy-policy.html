@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Arabic Keyboard Anywhere</title>
+<style>
+  :root { --text: #111827; --muted: #4b5563; --line: #e5e7eb; --accent: #0d9488; --soft: #e3f4f1; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --text: #eceef1; --muted: #a3aab5; --line: #2e323a; --accent: #2dd4bf; --soft: rgba(45,212,191,.12); --bg: #16181c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Arabic", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 22px 80px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .mark { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 24px; font-weight: 700; flex: none; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0; letter-spacing: -.02em; }
+  .meta { color: var(--muted); font-size: 14px; margin: 4px 0 28px; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  p, li { color: var(--muted); }
+  strong { color: var(--text); }
+  ul { padding-left: 22px; }
+  .summary { background: var(--soft); border-radius: 14px; padding: 18px 20px; }
+  .summary p { margin: 0 0 6px; color: var(--text); }
+  .summary ul { margin: 6px 0 0; }
+  .summary li { color: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--text); font-weight: 600; }
+  td { color: var(--muted); }
+  code { font-size: 14px; background: var(--soft); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+  a { color: var(--accent); }
+  .ar { direction: rtl; unicode-bidi: isolate; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header><div class="mark">ع</div><h1>Privacy Policy<br><span style="font-size:18px;font-weight:600;color:var(--muted)">Arabic Keyboard Anywhere · <span class="ar">كيبورد عربي</span></span></h1></header>
+  <p class="meta">Last updated: December 20, 2026</p>
+
+  <div class="summary">
+    <p><strong>In short</strong></p>
+    <ul>
+      <li>We do not collect, store, sell or share your personal data. We have no servers and no accounts.</li>
+      <li>Your settings stay on your computer.</li>
+      <li>Only if you use <strong>Arabizi mode</strong> with <strong>Smart suggestions</strong> on, the single word you are typing is sent to Google's transliteration service to get Arabic suggestions. You can turn this off at any time.</li>
+      <li>No analytics, no tracking, no ads.</li>
+    </ul>
+  </div>
+
+  <h2>1. What this extension does</h2>
+  <p>Arabic Keyboard Anywhere helps you type Arabic in text fields on websites. It has three features: an on-screen Arabic keyboard, an Arabic keyboard layout for your normal keys, and "Arabizi" (عربيزي) mode, where you type Arabic with Latin letters (for example <code>ahmed</code> → <span class="ar">أحمد</span>).</p>
+
+  <h2>2. Information stored on your device</h2>
+  <p>The extension saves your preferences using the browser's local extension storage (<code>chrome.storage.local</code>):</p>
+  <ul>
+    <li>the typing mode you chose (Off, Arabizi or Arabic layout),</li>
+    <li>your on/off choices for Smart suggestions, Arabic numbers and the ع bubble,</li>
+    <li>where you moved the on-screen keyboard.</li>
+  </ul>
+  <p>This information never leaves your device and is not sent to us or anyone else. It is deleted when you uninstall the extension.</p>
+
+  <h2>3. Information sent to a third party (Smart suggestions)</h2>
+  <p>When <strong>Arabizi mode</strong> is on and the <strong>Smart suggestions</strong> setting is enabled (it is on by default), the extension sends the word you are currently typing in Latin letters (for example <code>salam</code>, at most 40 characters) to Google's transliteration service at <code>inputtools.google.com</code>, which returns Arabic suggestions.</p>
+  <ul>
+    <li>Only the current word is sent. Never the whole text field, the page address, the page content, or anything you type while Arabizi mode is off.</li>
+    <li>Nothing is sent from password fields: the extension does not work in them.</li>
+    <li>The request goes directly from your browser to Google. We never see it.</li>
+    <li>Google processes this request under its own privacy policy: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</li>
+  </ul>
+  <p><strong>To stop sending words entirely</strong>, open the extension's popup and turn off <strong>Smart suggestions</strong>. Arabizi mode then uses built-in rules that work fully offline. The on-screen keyboard and the Arabic layout mode never send anything.</p>
+
+  <h2>4. What we do not do</h2>
+  <ul>
+    <li>We do not collect names, emails, browsing history, location, or any personal information.</li>
+    <li>We do not read or store the content of the pages you visit.</li>
+    <li>We do not use analytics, cookies, trackers or advertising.</li>
+    <li>We do not sell, rent or transfer any data to anyone.</li>
+    <li>We do not use data for purposes unrelated to typing Arabic, or to determine creditworthiness or for lending.</li>
+  </ul>
+
+  <h2>5. Permissions and why they are needed</h2>
+  <table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr><td><code>storage</code></td><td>Remembers your settings on your device.</td></tr>
+    <tr><td>Access to the websites you visit</td><td>Shows the ع bubble and the keyboard on text fields, and writes Arabic letters into the field you are typing in. The extension only acts on text fields you type in. It does not read or collect page content.</td></tr>
+    <tr><td><code>inputtools.google.com</code></td><td>Gets Arabic suggestions for the word you are typing in Arabizi mode (only when Smart suggestions is on).</td></tr>
+  </table>
+
+  <h2>6. Children</h2>
+  <p>The extension does not knowingly collect any information from anyone, including children under 13.</p>
+
+  <h2>7. Changes to this policy</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new "Last updated" date. If a future version ever collects data in a new way, it will ask for your permission first.</p>
+
+  <h2>8. Contact</h2>
+  <p>Questions about this policy: <strong><a href="mailto:sabriahmeed1@gmail.com">sabriahmeed1@gmail.com</a></strong></p>
+
+  <footer>Arabic Keyboard Anywhere · Developer: <strong>Ahmed Sabri</strong></footer>
+</main>
+</body>
+</html>

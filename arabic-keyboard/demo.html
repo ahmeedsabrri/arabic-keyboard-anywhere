@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic Keyboard · Test page</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 15px "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+         background: radial-gradient(1200px 600px at 50% -10%, #d1fae5, transparent), #f8fafc; color: #0f172a; }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 20px 360px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  p.lead { color: #64748b; margin: 0 0 28px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+          box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+  .card h2 { font-size: 14px; margin: 0 0 10px; color: #334155; }
+  form { display: flex; }
+  input, textarea, [contenteditable] { width: 100%; font: inherit; font-size: 17px; border: 1px solid #cbd5e1;
+         padding: 10px 16px; outline: none; background: #fff; }
+  input { border-radius: 999px 0 0 999px; }
+  form button { border: 1px solid #cbd5e1; border-left: 0; background: #f1f5f9; border-radius: 0 999px 999px 0;
+                padding: 0 20px; cursor: pointer; font-size: 16px; }
+  textarea { border-radius: 12px; min-height: 90px; resize: vertical; }
+  [contenteditable] { border-radius: 12px; min-height: 60px; }
+  input:focus, textarea:focus, [contenteditable]:focus { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
+  #result { margin-top: 10px; color: #059669; min-height: 1.4em; }
+  ol { color: #475569; line-height: 1.9; padding-left: 20px; margin: 0; }
+  kbd { font: 600 12px ui-monospace, monospace; border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; background: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ع Arabic Keyboard — test page</h1>
+  <p class="lead">Try every feature here before using it on YouTube.</p>
+
+  <div class="card">
+    <h2>Try this</h2>
+    <ol>
+      <li><b>عربيزي:</b> click the search box, press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, type <b>ahmed</b> then <kbd>Space</kbd> → <b>أحمد</b>.
+          Try <b>salam 3likom</b>, <b>kifach dayr</b>, <b>bghit nchouf</b>.</li>
+      <li>While typing a word, use <kbd>↑</kbd> <kbd>↓</kbd> to pick another suggestion, or <kbd>Esc</kbd> to keep it in English.</li>
+      <li>Click the <b>ع</b> bubble to open the on-screen keyboard, and switch modes at its top.</li>
+      <li><b>Arabic layout:</b> press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>, then type <kbd>L</kbd><kbd>V</kbd><kbd>P</kbd><kbd>F</kbd><kbd>H</kbd> → <b>مرحبا</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Search box (like YouTube)</h2>
+    <form id="f"><input id="q" placeholder="Search…" autocomplete="off"><button title="Search">🔍</button></form>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>Comment box</h2>
+    <textarea placeholder="Write a comment…"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Chat box (rich text, like WhatsApp Web / Messenger)</h2>
+    <div contenteditable="true" dir="auto"></div>
+  </div>
+</main>
+<script>
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('result').textContent = '✓ Searched for: ' + document.getElementById('q').value;
+  });
+</script>
+<!-- Loads the keyboard directly, so this page works even without installing the extension -->
+<script src="content.js"></script>
+</body>
+</html>

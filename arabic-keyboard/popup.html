@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --line: #e5e7eb; --text: #111827; --muted: #6b7280; --faint: #9ca3af;
+    --seg: #e9ebef; --accent: #0d9488; --accent-strong: #0f766e; --accent-weak: #e3f4f1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181c; --surface: #1f2228; --line: #2e323a; --text: #eceef1; --muted: #9aa1ac; --faint: #6b7280;
+            --seg: #23262c; --accent: #2dd4bf; --accent-strong: #5eead4; --accent-weak: rgba(45,212,191,.14); }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 320px; padding: 14px; background: var(--bg); color: var(--text);
+         font: 13px/1.4 system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif; -webkit-font-smoothing: antialiased; }
+  .ar { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .mark { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 700; }
+  header b { display: block; font-size: 14px; }
+  header span { color: var(--muted); font-size: 12px; }
+
+  .label { font-size: 11px; font-weight: 600; color: var(--muted); margin: 0 2px 6px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; border-radius: 10px; background: var(--seg); margin-bottom: 8px; }
+  .seg input { display: none; }
+  .seg span { display: block; text-align: center; padding: 6px 4px; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted); transition: background .15s, color .15s; }
+  .seg span:hover { color: var(--text); }
+  .seg input:checked + span { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(17,24,39,.14); }
+  .hint { min-height: 34px; padding: 8px 10px; border-radius: 9px; background: var(--accent-weak); color: var(--accent-strong); font-size: 12px; margin-bottom: 14px; }
+  .hint .ex { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; }
+  .hint .ex span { background: var(--surface); border-radius: 6px; padding: 1px 7px; color: var(--text); direction: ltr; unicode-bidi: isolate; }
+  .hint .ex bdi { font-family: "Noto Sans Arabic", Tahoma, sans-serif; }
+  .hint.off { background: var(--seg); color: var(--muted); }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 14px; }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 10px 12px; cursor: pointer; }
+  .opt + .opt { border-top: 1px solid var(--line); }
+  .opt .txt { flex: 1; }
+  .opt .txt b { font-weight: 600; }
+  .opt .txt small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 1px; }
+  .opt input { display: none; }
+  .switch { width: 34px; height: 20px; border-radius: 999px; background: #cbd0d8; position: relative; flex: none; transition: background .18s; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+                   box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .18s; }
+  .opt input:checked + .switch { background: var(--accent); }
+  .opt input:checked + .switch::after { transform: translateX(14px); }
+
+  .keys { display: grid; gap: 6px; padding: 0 2px; color: var(--muted); font-size: 12px; }
+  .keys div { display: flex; justify-content: space-between; align-items: center; }
+  kbd { font: 600 11px system-ui, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--line);
+        border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="mark ar">ع</div>
+    <div><b class="ar">كيبورد عربي</b><span>Arabic Keyboard Anywhere</span></div>
+  </header>
+
+  <div class="label">TYPING MODE</div>
+  <div class="seg">
+    <label><input type="radio" name="mode" value="off"><span>Off</span></label>
+    <label><input type="radio" name="mode" value="translit"><span class="ar">عربيزي</span></label>
+    <label><input type="radio" name="mode" value="layout"><span class="ar">لوحة عربية</span></label>
+  </div>
+  <div class="hint" id="hint"></div>
+
+  <div class="card">
+    <label class="opt">
+      <div class="txt"><b>Smart suggestions</b><small>Sends only the word you type in عربيزي to Google's transliteration service. Off = offline rules.</small></div>
+      <input type="checkbox" id="online"><span class="switch"></span>
+    </label>
+    <label class="opt">
+      <div class="txt"><b>Arabic numbers</b><small>Type <span class="ar">١٢٣</span> instead of 123</small></div>
+      <input type="checkbox" id="indic"><span class="switch"></span>
+    </label>
+    <label class="opt">
+      <div class="txt"><b>Show the <span class="ar">ع</span> bubble</b><small>On the text field you're typing in</small></div>
+      <input type="checkbox" id="showBadge"><span class="switch"></span>
+    </label>
+  </div>
+
+  <div class="label">SHORTCUTS</div>
+  <div class="keys">
+    <div><span><span class="ar">عربيزي</span> on / off</span> <span><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>A</kbd></span></div>
+    <div>Arabic layout on / off <span><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>L</kbd></span></div>
+    <div>Show / hide keyboard <span><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>K</kbd></span></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# build output
+dist/
+*.zip
+store-assets/build/shots/
+
+# local / editor
+.claude/
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
+node_modules/

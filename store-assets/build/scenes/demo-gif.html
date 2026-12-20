@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="site.css"></head>
+<body>
+<div class="top">
+  <div class="brand"><i></i>Watchly</div>
+  <form class="search"><input id="q" placeholder="Search" autocomplete="off"><button type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+  <div class="me"><i></i></div>
+</div>
+<div class="grid">
+  <div class="card"><div class="th" style="background:linear-gradient(135deg,#fde68a,#fb923c)"></div><div class="t1"></div><div class="t2"></div></div>
+  <div class="card"><div class="th" style="background:linear-gradient(135deg,#a5f3fc,#6366f1)"></div><div class="t1"></div><div class="t2"></div></div>
+  <div class="card"><div class="th" style="background:linear-gradient(135deg,#bbf7d0,#0d9488)"></div><div class="t1"></div><div class="t2"></div></div>
+  <div class="card"><div class="th" style="background:linear-gradient(135deg,#fbcfe8,#a855f7)"></div><div class="t1"></div><div class="t2"></div></div>
+  <div class="card"><div class="th" style="background:linear-gradient(135deg,#c7d2fe,#0ea5e9)"></div><div class="t1"></div><div class="t2"></div></div>
+  <div class="card"><div class="th" style="background:linear-gradient(135deg,#fecaca,#f43f5e)"></div><div class="t1"></div><div class="t2"></div></div>
+  <div class="card"><div class="th" style="background:linear-gradient(135deg,#d9f99d,#16a34a)"></div><div class="t1"></div><div class="t2"></div></div>
+  <div class="card"><div class="th" style="background:linear-gradient(135deg,#e9d5ff,#f59e0b)"></div><div class="t1"></div><div class="t2"></div></div>
+</div>
+<script src="driver.js"></script>
+<script src="../../../arabic-keyboard/content.js"></script>
+<script>
+(async () => {
+  const q = document.getElementById('q'); q.focus();
+  const slow = async (t) => { for (const ch of t) { await press(q, ch); await sleep(ch === ' ' ? 420 : 150); } };
+  await sleep(700);
+  await shortcut(q, 'a');
+  await sleep(1300);
+  await slow('salam ');
+  await slow('3likom');
+  await sleep(700);
+  await press(q, 'ArrowDown'); await sleep(450); await press(q, 'ArrowUp'); await sleep(450);
+  await press(q, ' '); await sleep(500);
+  await slow('kifach ');
+  await slow('dayr');
+  await sleep(900);
+  await press(q, '?');
+  await sleep(2200);
+})();
+</script>
+</body></html>

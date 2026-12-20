@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="site.css"></head>
+<body class="auto"><div class="notes">
+  <div class="side"><h4>Notes</h4><div class="on">✏️ Message to Ahmed</div><div>🛒 Shopping list</div><div>📚 Ideas</div><div>🎬 Video titles</div></div>
+  <div class="main"><div class="date">Today</div><h1>Message to Ahmed</h1><div id="n" class="box" contenteditable="true" dir="auto"></div></div>
+</div>
+<script src="driver.js"></script>
+<script src="../../../arabic-keyboard/content.js"></script>
+<script>
+(async () => {
+  const n = document.getElementById('n'); n.focus();
+  await shortcut(n, 'a');
+  await type(n, location.search.includes('dark') ? 'mabrouk 3lik a sa7bi! ' : 'salam ahmed, mabrouk 3lik! ');
+  await shortcut(n, 'k');
+})();
+</script>
+</body></html>

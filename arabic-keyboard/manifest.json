@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Arabic Keyboard Anywhere - كيبورد عربي",
+  "version": "1.1.0",
+  "description": "Type Arabic anywhere: Arabizi (ahmed → أحمد), on-screen keyboard, or Arabic layout on your normal keys.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://inputtools.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Arabic Keyboard",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "arabic-keyboard-anywhere@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
